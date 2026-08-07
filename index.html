@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SMIT · Attendance Portal</title>
+
+    <!-- Bootstrap 5 + Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <!-- Google Font (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+</head>
+<body>
+
+    <!-- ====== SPINNER OVERLAY ====== -->
+    <div class="spinner-overlay" id="spinnerOverlay">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+
+    <!-- ====== AUTH PAGE ====== -->
+    <div id="authPage">
+        <div class="card auth-card">
+            <div class="text-center mb-4">
+                <h4 class="fw-bold"><i class="bi bi-person-badge text-primary me-2"></i>SMIT · Admin</h4>
+                <p class="text-muted small" id="authSubtitle">Sign in to manage attendance</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm">
+                <div class="mb-3">
+                    <label class="form-label small fw-500">Email</label>
+                    <input type="email" class="form-control" id="loginEmail" placeholder="admin@smit.edu" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-500">Password</label>
+                    <input type="password" class="form-control" id="loginPassword" placeholder="••••••••" required />
+                </div>
+                <button type="submit" class="btn btn-primary w-100" id="loginBtn">Sign In</button>
+                <p class="mt-3 text-center small">
+                    Don't have an account?
+                    <span class="auth-toggle" id="showSignupToggle">Sign up</span>
+                </p>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signupForm" style="display:none;">
+                <div class="mb-3">
+                    <label class="form-label small fw-500">Email</label>
+                    <input type="email" class="form-control" id="signupEmail" placeholder="admin@smit.edu" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-500">Password</label>
+                    <input type="password" class="form-control" id="signupPassword" placeholder="•••••••• (min 6 chars)" required />
+                </div>
+                <button type="submit" class="btn btn-success w-100" id="signupBtn">Create Account</button>
+                <p class="mt-3 text-center small">
+                    Already have an account?
+                    <span class="auth-toggle" id="showLoginToggle">Sign in</span>
+                </p>
+            </form>
+
+            <div id="authError" class="alert alert-danger mt-3 small" style="display:none;"></div>
+        </div>
+    </div>
+
+    <!-- ====== MAIN APP ====== -->
+    <div id="mainApp" class="container-xl" style="padding:1.5rem;">
+
+        <!-- Header -->
+        <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
+            <div>
+                <h4 class="fw-bold mb-0"><i class="bi bi-person-badge text-primary me-2"></i>SMIT · Attendance Portal</h4>
+                <span class="badge bg-light text-dark fw-normal mt-1" id="adminEmailBadge">Admin · Loading...</span>
+            </div>
+            <button class="btn btn-outline-secondary btn-sm" id="signOutBtn"><i class="bi bi-box-arrow-right me-1"></i>Sign out</button>
+        </div>
+
+        <!-- Admin signed in alert -->
+        <div class="mb-4">
+            <div class="alert alert-light border d-flex align-items-center gap-2 py-2 px-3" style="border-radius:60px;">
+                <i class="bi bi-shield-check text-success"></i>
+                <span class="small">Signed in as <strong id="adminEmailDisplay">admin</strong> · password required for special actions</span>
+            </div>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- LEFT COLUMN -->
+            <div class="col-lg-12">
+
+                <!-- 1. CLASS CRUD – TABLE VIEW -->
+                <div class="card mb-4">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span><i class="bi bi-calendar3 me-2 text-primary"></i>Classes</span>
+                        <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#classModal" id="addClassBtn"><i class="bi bi-plus-lg"></i> Add class</button>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle" id="classTable">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Course</th>
+                                        <th>Section</th>
+                                        <th>Teacher</th>
+                                        <th>Timings</th>
+                                        <th>Schedule</th>
+                                        <th>Batch</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="classTableBody"></tbody>
+                            </table>
+                        </div>
+                        <div class="mt-2 small text-muted-light">Click a class row to select it for attendance marking</div>
+                    </div>
+                </div>
+
+                <!-- 2. STUDENT CRUD + ID CARD -->
+                <div class="card mb-4">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span><i class="bi bi-people me-2 text-primary"></i>Students</span>
+                        <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#studentModal" id="addStudentBtn"><i class="bi bi-person-plus"></i> Add student</button>
+                    </div>
+                    <div class="card-body">
+                        <!-- filter -->
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-500">Filter by class</label>
+                                <select id="filterClassSelect" class="form-select form-select-sm"></select>
+                            </div>
+                            <div class="col-md-6 text-md-end">
+                                <button class="btn btn-sm btn-outline-secondary mt-2" id="transferSectionBtn"><i class="bi bi-arrow-left-right"></i> Transfer section</button>
+                                <button class="btn btn-sm btn-outline-danger mt-2 ms-1" id="markAllAbsentBtn"><i class="bi bi-x-circle"></i> Mark All Absent</button>
+                            </div>
+                        </div>
+
+                        <!-- student table -->
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle" id="studentTable">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Photo</th>
+                                        <th>Roll</th>
+                                        <th>Name</th>
+                                        <th>Father</th>
+                                        <th>Contact</th>
+                                        <th>CNIC</th>
+                                        <th>Course</th>
+                                        <th>Section</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="studentTableBody"></tbody>
+                            </table>
+                        </div>
+
+                        <!-- ID CARD -->
+                        <div class="id-card mt-4" id="idCardArea">
+                            <div class="row g-3 align-items-center">
+                                <div class="col-md-4 text-center">
+                                    <div class="avatar-placeholder mx-auto" id="idCardPic"><i class="bi bi-person"></i></div>
+                                    <h6 class="mt-2 mb-0" id="idCardName">——</h6>
+                                    <small class="text-muted-light" id="idCardRoll">Roll #</small>
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="row g-2">
+                                        <div class="col-6"><span class="small text-muted-light">Father</span><br /><span id="idCardFather">—</span></div>
+                                        <div class="col-6"><span class="small text-muted-light">CNIC</span><br /><span id="idCardCnic">—</span></div>
+                                        <div class="col-6"><span class="small text-muted-light">Contact</span><br /><span id="idCardContact">—</span></div>
+                                        <div class="col-6"><span class="small text-muted-light">Course</span><br /><span id="idCardCourse">—</span></div>
+                                    </div>
+                                    <hr />
+                                    <div class="row g-2 align-items-end">
+                                        <div class="col-6">
+                                            <label class="form-label small fw-500">Enter Roll Number</label>
+                                            <input type="text" class="form-control form-control-sm" id="rollInput" placeholder="e.g. 101" />
+                                        </div>
+                                        <div class="col-6">
+                                            <label class="form-label small fw-500">Status</label>
+                                            <select class="form-select form-select-sm" id="attendanceStatusSelect">
+                                                <option value="Present" selected>Present</option>
+                                                <option value="Absent">Absent</option>
+                                                <option value="Late">Late</option>
+                                                <option value="Leave">Leave</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-12 mt-2 d-flex gap-2">
+                                            <button class="btn btn-sm btn-primary" id="markAttendanceBtn"><i class="bi bi-check2-circle"></i> Mark</button>
+                                            <button class="btn btn-sm btn-outline-secondary" id="reviewAttendanceBtn"><i class="bi bi-clock-history"></i> Review stats</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN – Now full width but we move stats to a row below -->
+        </div>
+
+        <!-- Stats Row -->
+        <div class="row g-4 mt-2">
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-header"><i class="bi bi-bar-chart me-2 text-primary"></i>Attendance stats</div>
+                    <div class="card-body">
+                        <div id="statsSummary" class="small">Select a class to view stats.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-header"><i class="bi bi-clock me-2 text-primary"></i>Section history</div>
+                    <div class="card-body">
+                        <div id="sectionHistoryList" class="small text-muted-light" style="max-height:150px; overflow-y:auto;">No history yet.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-12">
+                <div class="alert alert-warning py-2 small">
+                    <i class="bi bi-info-circle"></i> Auto-late after 10min (simulated). Password required for override.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====== MODALS ====== -->
+
+    <!-- Class Modal -->
+    <div class="modal fade" id="classModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="classModalTitle">Add Class</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="classEditKey" value="" />
+                    <div class="mb-2">
+                        <label class="form-label small fw-500">Class ID</label>
+                        <input class="form-control" id="classIdInput" placeholder="Class ID (unique) e.g. CS-A" />
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-500">Timings</label>
+                        <input class="form-control" id="classTimingInput" placeholder="Timings e.g. 09:00-11:00" />
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-500">Schedule</label>
+                        <input class="form-control" id="classScheduleInput" placeholder="Schedule e.g. Mon-Wed" />
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-500">Teacher</label>
+                        <input class="form-control" id="classTeacherInput" placeholder="Teacher name" />
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-500">Section</label>
+                        <input class="form-control" id="classSectionInput" placeholder="Section e.g. A" />
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-500">Course</label>
+                        <input class="form-control" id="classCourseInput" placeholder="Course e.g. Web Dev" />
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-500">Batch</label>
+                        <input class="form-control" id="classBatchInput" placeholder="Batch e.g. 2026" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button class="btn btn-primary" id="saveClassBtn">Save class</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Modal -->
+    <div class="modal fade" id="studentModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="studentModalTitle">Add Student</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="studentEditKey" value="" />
+                    <div class="text-center mb-3">
+                        <div class="file-input-wrapper d-inline-block">
+                            <img id="photoPreview" src="https://ui-avatars.com/api/?name=Student&background=6c5ce7&size=128" class="photo-upload-preview" alt="Student Photo" />
+                            <input type="file" id="photoFileInput" accept="image/*" />
+                        </div>
+                        <div class="mt-1 small text-muted">Click photo to upload</div>
+                        <input class="form-control form-control-sm mt-2" id="studentPic" placeholder="Or enter image URL" value="https://ui-avatars.com/api/?name=Student&background=6c5ce7&size=128" />
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-500">Roll Number</label>
+                        <input class="form-control" id="studentRoll" placeholder="Roll Number" />
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-500">Name</label>
+                        <input class="form-control" id="studentName" placeholder="Name" />
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-500">Father Name</label>
+                        <input class="form-control" id="studentFather" placeholder="Father Name" />
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-500">Contact</label>
+                        <input class="form-control" id="studentContact" placeholder="Contact" />
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-500">CNIC</label>
+                        <input class="form-control" id="studentCnic" placeholder="CNIC" />
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-500">Course</label>
+                        <input class="form-control" id="studentCourse" placeholder="Course" />
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-500">Class</label>
+                        <select class="form-select" id="studentClassSelect"></select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button class="btn btn-primary" id="saveStudentBtn">Save Student</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transfer Modal -->
+    <div class="modal fade" id="transferModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Transfer Section</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="small">Select student &amp; new section</p>
+                    <select id="transferStudentSelect" class="form-select mb-2"></select>
+                    <input class="form-control" id="transferNewSection" placeholder="New section (e.g. B)" />
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button class="btn btn-primary" id="confirmTransferBtn">Transfer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,616 @@
+/* ============================
+   SMIT Attendance Portal - Professional Styles
+   ============================ */
+
+/* ---------- Font & Reset ---------- */
+* {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #4361ee;
+    --primary-dark: #3a56d4;
+    --primary-light: #eef0ff;
+    --secondary: #7b8cae;
+    --success: #2ecc71;
+    --danger: #e74c3c;
+    --warning: #f39c12;
+    --info: #3498db;
+    --dark: #1a1a2e;
+    --gray: #6c7a92;
+    --light-gray: #f0f2f6;
+    --border: #e2e6ee;
+    --shadow: 0 8px 30px rgba(67, 97, 238, 0.08);
+    --shadow-hover: 0 12px 40px rgba(67, 97, 238, 0.15);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    background: #f0f2f8;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: #c4c9d8;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #a8afc2;
+}
+
+/* ---------- Cards ---------- */
+.card {
+    border: none;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    background: #ffffff;
+    overflow: hidden;
+}
+.card:hover {
+    box-shadow: var(--shadow-hover);
+}
+.card-header {
+    background: transparent;
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+    padding: 1.2rem 1.5rem;
+    font-size: 0.95rem;
+    color: var(--dark);
+    letter-spacing: -0.01em;
+}
+.card-header .bi {
+    font-size: 1.1rem;
+}
+.card-body {
+    padding: 1.5rem;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    font-size: 0.85rem;
+    padding: 0.5rem 1.1rem;
+    transition: var(--transition);
+    letter-spacing: -0.01em;
+}
+.btn-sm {
+    padding: 0.35rem 0.8rem;
+    font-size: 0.78rem;
+}
+.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+}
+.btn-primary:hover {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(67, 97, 238, 0.3);
+}
+.btn-outline-primary {
+    color: var(--primary);
+    border-color: var(--border);
+}
+.btn-outline-primary:hover {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-1px);
+}
+.btn-outline-secondary {
+    color: var(--gray);
+    border-color: var(--border);
+}
+.btn-outline-secondary:hover {
+    background: var(--light-gray);
+    border-color: var(--gray);
+    color: var(--dark);
+    transform: translateY(-1px);
+}
+.btn-outline-danger {
+    color: var(--danger);
+    border-color: var(--border);
+}
+.btn-outline-danger:hover {
+    background: #fde8e6;
+    border-color: var(--danger);
+    color: var(--danger);
+    transform: translateY(-1px);
+}
+.btn-success {
+    background: var(--success);
+    border-color: var(--success);
+}
+.btn-success:hover {
+    background: #27ae60;
+    border-color: #27ae60;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(46, 204, 113, 0.3);
+}
+
+/* ---------- Form Elements ---------- */
+.form-control,
+.form-select {
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    font-size: 0.9rem;
+    padding: 0.55rem 1rem;
+    transition: var(--transition);
+    background: #fafbfc;
+}
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.12);
+    background: #ffffff;
+}
+.form-control-sm {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.82rem;
+}
+.form-label {
+    font-weight: 500;
+    font-size: 0.78rem;
+    color: var(--gray);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+}
+
+/* ---------- Tables ---------- */
+.table {
+    font-size: 0.85rem;
+    margin-bottom: 0;
+}
+.table thead th {
+    background: #f8f9fe;
+    color: var(--gray);
+    font-weight: 600;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.7rem 0.8rem;
+    border-bottom: 2px solid var(--border);
+}
+.table tbody td {
+    padding: 0.65rem 0.8rem;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--border);
+    color: var(--dark);
+}
+.table tbody tr {
+    transition: var(--transition);
+}
+.table tbody tr:hover {
+    background: #f8f9fe;
+}
+.table tbody tr.table-primary {
+    background: var(--primary-light) !important;
+}
+.table tbody tr.table-primary td {
+    border-bottom-color: #d0d7ff;
+}
+
+/* ---------- ID Card ---------- */
+.id-card {
+    background: linear-gradient(145deg, #ffffff, #fafbff);
+    border-radius: var(--radius);
+    padding: 1.8rem;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+.id-card:hover {
+    box-shadow: var(--shadow-hover);
+}
+.avatar-placeholder {
+    width: 80px;
+    height: 80px;
+    background: var(--primary-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: var(--primary);
+    border: 3px solid #fff;
+    box-shadow: 0 4px 15px rgba(67, 97, 238, 0.12);
+}
+.student-pic {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 15px rgba(67, 97, 238, 0.12);
+}
+.id-card .text-muted-light {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+.id-card hr {
+    opacity: 0.4;
+    margin: 0.8rem 0;
+}
+
+/* ---------- Badges ---------- */
+.badge {
+    font-weight: 500;
+    padding: 0.35rem 0.9rem;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    letter-spacing: 0.01em;
+}
+.badge.bg-light {
+    background: var(--light-gray) !important;
+    color: var(--dark);
+}
+.badge.bg-primary {
+    background: var(--primary) !important;
+}
+.class-badge {
+    cursor: pointer;
+    font-weight: 500;
+    transition: var(--transition);
+}
+.class-badge:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(67, 97, 238, 0.2);
+}
+
+/* ---------- Auth Page ---------- */
+#authPage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    width: 100%;
+    background: linear-gradient(135deg, #eef0ff 0%, #f8f9fe 100%);
+}
+.auth-card {
+    max-width: 420px;
+    width: 100%;
+    padding: 2.5rem 2rem;
+    border-radius: var(--radius);
+    box-shadow: 0 20px 60px rgba(67, 97, 238, 0.12);
+    background: #ffffff;
+}
+.auth-card h4 {
+    color: var(--dark);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+.auth-card .text-muted {
+    color: var(--gray) !important;
+    font-size: 0.85rem;
+}
+.auth-toggle {
+    color: var(--primary);
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+    text-decoration: none;
+}
+.auth-toggle:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+/* ---------- Spinner ---------- */
+.spinner-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    display: none;
+}
+.spinner-overlay.show {
+    display: flex;
+}
+.spinner-border {
+    width: 3rem;
+    height: 3rem;
+    border-width: 3px;
+    color: var(--primary);
+}
+
+/* ---------- Photo Upload ---------- */
+.photo-upload-preview {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2.5px dashed #c4c9d8;
+    cursor: pointer;
+    transition: var(--transition);
+    background: #fafbfc;
+}
+.photo-upload-preview:hover {
+    border-color: var(--primary);
+    transform: scale(1.02);
+}
+.file-input-wrapper {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+}
+.file-input-wrapper input[type=file] {
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+
+/* ---------- Student List Pic ---------- */
+.student-list-pic {
+    width: 32px;
+    height: 32px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+}
+
+/* ---------- Tabs ---------- */
+.nav-tabs {
+    border-bottom: 2px solid var(--border);
+    gap: 0.25rem;
+}
+.nav-tabs .nav-link {
+    border: none;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    padding: 0.7rem 1.5rem;
+    font-weight: 500;
+    color: var(--gray);
+    font-size: 0.88rem;
+    transition: var(--transition);
+    background: transparent;
+    position: relative;
+}
+.nav-tabs .nav-link:hover {
+    color: var(--primary);
+    background: var(--primary-light);
+}
+.nav-tabs .nav-link.active {
+    color: var(--primary);
+    background: transparent;
+    font-weight: 600;
+}
+.nav-tabs .nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 1.5rem;
+    right: 1.5rem;
+    height: 2.5px;
+    background: var(--primary);
+    border-radius: 10px;
+}
+.nav-tabs .nav-link .bi {
+    font-size: 1rem;
+    margin-right: 0.4rem;
+}
+
+/* ---------- Alerts ---------- */
+.alert {
+    border-radius: var(--radius-sm);
+    border: none;
+    font-size: 0.82rem;
+}
+.alert-warning {
+    background: #fffbeb;
+    color: #92400e;
+}
+.alert-light {
+    background: #fafbfc;
+    border: 1px solid var(--border) !important;
+}
+
+/* ---------- Misc ---------- */
+.text-muted-light {
+    color: var(--gray);
+}
+.fw-500 {
+    font-weight: 500;
+}
+.fw-600 {
+    font-weight: 600;
+}
+.gap-2 {
+    gap: 0.5rem;
+}
+
+/* ---------- Section History ---------- */
+#sectionHistoryList {
+    max-height: 160px;
+    overflow-y: auto;
+}
+#sectionHistoryList > div {
+    padding: 0.35rem 0;
+    border-bottom: 1px solid var(--border);
+}
+#sectionHistoryList > div:last-child {
+    border-bottom: none;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+    body {
+        padding: 0.75rem;
+    }
+    .container-xl {
+        padding: 0 !important;
+    }
+    .card-header {
+        padding: 1rem;
+        font-size: 0.85rem;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    .card-body {
+        padding: 1rem;
+    }
+    .id-card {
+        padding: 1.2rem;
+    }
+    .nav-tabs .nav-link {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+    }
+    .table {
+        font-size: 0.75rem;
+    }
+    .table thead th,
+    .table tbody td {
+        padding: 0.4rem 0.5rem;
+    }
+    .auth-card {
+        padding: 1.8rem 1.2rem;
+        margin: 0.5rem;
+    }
+    .btn-sm {
+        padding: 0.25rem 0.6rem;
+        font-size: 0.7rem;
+    }
+    .avatar-placeholder,
+    .student-pic {
+        width: 60px;
+        height: 60px;
+    }
+    .student-list-pic {
+        width: 26px;
+        height: 26px;
+    }
+}
+
+@media (max-width: 576px) {
+    .row.g-4 {
+        --bs-gutter-y: 1rem;
+    }
+    .id-card .row.g-3 {
+        --bs-gutter-y: 0.5rem;
+    }
+}
+
+/* ---------- Animations ---------- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.card {
+    animation: fadeInUp 0.35s ease forwards;
+}
+.card:nth-child(2) {
+    animation-delay: 0.05s;
+}
+.card:nth-child(3) {
+    animation-delay: 0.1s;
+}
+
+/* ---------- Status Colors ---------- */
+.status-present {
+    color: var(--success);
+}
+.status-absent {
+    color: var(--danger);
+}
+.status-late {
+    color: var(--warning);
+}
+.status-leave {
+    color: var(--info);
+}
+
+/* ---------- Modal Improvements ---------- */
+.modal-content {
+    border: none;
+    border-radius: var(--radius);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.15);
+}
+.modal-header {
+    border-bottom: 1px solid var(--border);
+    padding: 1.2rem 1.5rem;
+}
+.modal-header .modal-title {
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--dark);
+}
+.modal-body {
+    padding: 1.5rem;
+}
+.modal-footer {
+    border-top: 1px solid var(--border);
+    padding: 1rem 1.5rem;
+}
+.modal-footer .btn {
+    min-width: 100px;
+}
+
+/* ---------- Header Brand ---------- */
+#mainApp .fw-bold {
+    color: var(--dark);
+    letter-spacing: -0.02em;
+}
+#mainApp .fw-bold .bi {
+    color: var(--primary);
+}
+#mainApp .badge.bg-light {
+    background: var(--light-gray) !important;
+    color: var(--gray);
+    font-weight: 500;
+}
+
+/* ---------- Stats Summary ---------- */
+#statsSummary .d-flex {
+    padding: 0.2rem 0;
+}
+#statsSummary .d-flex strong {
+    color: var(--dark);
+}
+#statsSummary .border-top {
+    border-color: var(--border) !important;
+}
+
+/* ---------- Transfer Section Button ---------- */
+#transferSectionBtn {
+    border-radius: 30px;
+}
